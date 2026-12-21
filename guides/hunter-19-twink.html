@@ -1,19 +1,358 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Level 19 Hunter Twink | Aggressive DPS</title><style>
-:root{color-scheme:dark;--bg:#101510;--panel:#1b231c;--ink:#e7e9df;--muted:#a9b5a7;--accent:#b4d77d;--gold:#e4bd70}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}main,header{max-width:1000px;margin:auto;padding:24px}header{padding-top:48px}h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.1;margin:12px 0}h2{color:var(--gold);margin-top:0}h3{color:var(--accent)}a{color:var(--accent)}section{background:var(--panel);border:1px solid #354334;border-radius:12px;padding:24px;margin:20px 0;scroll-margin-top:20px}nav{display:flex;flex-wrap:wrap;gap:12px}nav a{font-size:.9rem}label.task{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #344034;cursor:pointer}input[type=checkbox]{accent-color:var(--accent);width:19px;height:19px;flex-shrink:0;margin-top:4px}label:has(input:checked) span{text-decoration:line-through;color:var(--muted)}small{display:block;color:var(--muted)}progress{width:100%;height:18px;accent-color:var(--accent)}button,input[type=number]{background:#293729;color:var(--ink);border:1px solid #65745c;border-radius:6px;padding:10px;font:inherit}button{cursor:pointer}button:hover{background:#40543a}.warning{border-left:4px solid var(--gold);padding-left:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px;border-bottom:1px solid #354334}code{overflow-wrap:anywhere}footer{color:var(--muted);padding:24px 0} @media(max-width:600px){main,header{padding:14px}section{padding:16px}} </style></head><body><header><p><a href="../index.html">← All guides</a></p><small>WOW: FOREVER · ALLIANCE · PVP</small><h1>Level 19 Human Hunter</h1><h3>Aggressive DPS · Marksmanship</h3><p>Your personal twink guide from level 1 to 19.</p><p><a href="https://forevertwinking.com/guides/hunter-19-gear">Original gear guide</a></p><progress id="overall" value="0" max="100"></progress><p id="status" aria-live="polite"></p><button id="reset">Reset progress</button></header><main><nav id="nav"></nav><section id="build"><h2>1. Build and XP</h2><p><strong>4 / 11 / 0</strong> — Beast Mastery / Marksmanship / Survival. Lone Wolf: play without an active pet in PvP. Use a pet while leveling if you like.</p><p>Ranged Weapon DPS &gt; Hit &gt; Agility &gt; Intellect &gt; Attack Power &gt; Stamina &gt; Crit.</p><p class="warning">This plan assumes XP cannot be locked. Check the server’s current rules. Start collecting gear early and avoid level 20. The route assumes a booster and access to gold. Quest XP, drops, enchants and server rules are not all verified.</p></section><div id="sections"></div><section id="xp"><h2>15. XP calculator</h2><div class="grid"><label>Current XP<input id="current" type="number" min="0" value="0"></label><label>XP needed for all of level 19<input id="maximum" type="number" min="1" placeholder="Enter XP"></label><label>XP from next activity<input id="incoming" type="number" min="0" value="2450"></label></div><p id="result" aria-live="polite"></p><code>/run print(UnitXP("player"),UnitXPMax("player"))</code></section><footer>Unofficial guide based on <a href="https://forevertwinking.com/guides/hunter-19-gear">Forever Twinking</a>. Progress is saved locally in your browser. Always check current server data.</footer></main><script>
-const groups=[
-['gear','2. BiS gear', 'Buy BoE gear instead of farming XP on your twink.',[
-'Head — Green Tinted Goggles|Engineering / AH · Lesser Arcane Amalgamation','Neck — Sentinel’s Medallion|WSG vendor · Agility','Shoulders — Serpent’s Shoulders|Wailing Caverns','Back — Glowing Lizardscale Cloak|Wailing Caverns · Agility','Chest — Tunic of Westfall|The Defias Brotherhood · Greater Stats','Wrists — Forest Leather Bracers|AH · Agility','Hands — Gloves of the Fang|WC / AH · Superior Agility','Waist — Blackened Defias Belt|Deadmines','Legs — Leggings of the Fang|WC · Lesser Arcane Amalgamation','Feet — Footpads of the Fang|WC · Greater Agility','Ring 1 — Signet of the Zhevra|Swiftmane','Ring 2 — Signet of the Zhevra|Swiftmane','Trinket 1 — Lookie’s Spyglass|Cookie, Deadmines','Trinket 2 — Greater Insignia of the Alliance|PvP vendor','Melee — Segmented Spider Leg|Witherfang · Agility','Ranged — Lil Timmy’s Peashooter|AH · Sniper Scope','Ammo — Exploding Shot|AH','Ammo pouch — Bandolier of the Night Watch|Quest']],
-['starter','3. Level 1–8 · Northshire and Elwynn','Only do the starter quests you need to reach the next stage.',['Create Human Hunter','A Threat Within','Kobold Camp Cleanup','Eagan Peltskinner','Wolves Across the Border','Investigate Echo Ridge','Skirmish at Echo Ridge','Brotherhood of Thieves','Militia Extinction','Report to Goldshire']],
-['prep','4. Level 8–10 · Preparation','Stormwind: professions, bags and weapon training.',['Engineering','Mining or a temporary profession','First Aid','Guns weapon skill','Staves weapon skill','Buy bags','Buy BoE gear','Find a booster','Hunter pet quest at level 10 (optional)']],
-['legacy','5. Legacy Points','Goal: 10 Legacy Points and 5/5 Early Talents. The profession method needs to be verified on the server.',['Engineering 150 — Hunter','Leatherworking 150 — Hunter','Alchemy 225 — alt','Enchanting 225 — alt','Blacksmithing 225 — alt','Tailoring 225 — alt','Unlock 5/5 Early Talents']],
-['dm','6. Level 14+ · Westfall / Deadmines','Ideally hold your main run until the VanCleef quest is ready. Start with Gryan Stoutmantle in Sentinel Hill.',['Talk to Gryan Stoutmantle','Talk to Wiley the Black in Lakeshire','Return to Gryan','Talk to Master Mathias Shaw in Stormwind','Return to Gryan','Kill the Defias Messenger','Escort the Defias Traitor','Accept the final Deadmines quest','Kill Edwin VanCleef and loot his head','Turn in and choose Tunic of Westfall','Loot Blackened Defias Belt','Loot Lookie’s Spyglass from Cookie']],
-['wc','7. Wailing Caverns / The Barrens','Travel via Wetlands and the boat to Theramore. Farm with a booster early; skip unnecessary quests.',['Serpent’s Shoulders','Glowing Lizardscale Cloak','Gloves of the Fang (can be bought)','Leggings of the Fang','Footpads of the Fang','Swiftmane — first Signet of the Zhevra','Swiftmane — second Signet of the Zhevra']],
-['melee','8. Segmented Spider Leg','BoP staff: +9 Agility, +5 Spirit according to the earlier guide. Required level 15.',['Find Witherfang with a booster','Loot Segmented Spider Leg']],
-['night','9. Level 18 · The Night Watch','Commander Althea Ebonlocke, Darkshire (73.5, 46.8). Make sure you have plenty of XP room. Choose the Bandolier, not the Quiver.',['Kill 8 Skeletal Warriors and 6 Skeletal Mages','Kill 15 Skeletal Fiends and 15 Skeletal Horrors','Kill 20 Plague Spreaders','Return to Althea','Choose Bandolier of the Night Watch']],
-['ah','10. Auction House','Alternative ammo quest: … and that note you found → Stepping Stones → Scramble. Buy ammo where you can to save XP.',['Lil Timmy’s Peashooter','Exploding Shot','Forest Leather Bracers','Green Tinted Goggles','Gloves of the Fang','Sniper Scope','2 × Lesser Arcane Amalgamation','Enchanting materials','Engineering materials','First Aid materials']],
-['ench','11. Enchants','Check item level and profession requirements before buying.',['Head — Lesser Arcane Amalgamation','Neck — Agility','Back — Agility','Chest — Greater Stats','Wrists — Agility','Hands — Superior Agility','Legs — Lesser Arcane Amalgamation','Feet — Greater Agility','Staff — Agility','Gun — Sniper Scope']],
-['pvp','12. PvP gear','Check your XP before turning in PvP quests.',['Play Warsong Gulch','Silverwing Sentinels reputation','Buy Sentinel’s Medallion','Reach PvP Rank 2','Buy Greater Insignia of the Alliance']],
-['play','13. Aggressive DPS playstyle','Prioritize healers and vulnerable targets. Keep your distance and avoid interrupting Auto Shot.',['Aspect of the Hawk — damage aspect','Hunter’s Mark — focus target','Auto Shot — steady damage','Arcane Shot — direct damage','Serpent Sting — DoT','Multi-Shot — multiple targets','Concussive Shot — distance','Wing Clip — escape melee','Track Humanoids — find opponents']],
-['cons','14. Consumables and Engineering','Check level and skill requirements.',['Heavy Runecloth Bandage if possible','Healing Potions','Mana Potions','Swiftness Potions','Elixir of Minor Agility','Target Dummy','Engineering Bombs','Ekstra Exploding Shot']],
-['final','16. Final check','Buy BoE first, finish the dungeons and quests you need, and save The Night Watch for level 18.',['Both gear quest chains done','All Deadmines gear','All Wailing Caverns gear','Both Swiftmane rings','Segmented Spider Leg','Lil Timmy’s Peashooter','All enchants','5/5 Early Talents','15 talent points spent','Engineering done','First Aid done','Weapon skills trained','PvP trinket','WSG necklace','Consumables and ammo','Level 19 — not 20']]];
-let saved={};try{saved=JSON.parse(localStorage.getItem('hunter19-v1')||'{}')||{}}catch{};const root=document.querySelector('#sections'),nav=document.querySelector('#nav');function link(id,title){const a=document.createElement('a');a.href='#'+id;a.textContent=title;nav.append(a)}link('build','Build');for(const [id,title,desc,items] of groups){link(id,title);const sec=document.createElement('section');sec.id=id;const h=document.createElement('h2');h.textContent=title;sec.append(h);const p=document.createElement('p');p.textContent=desc;sec.append(p);const counter=document.createElement('small');counter.className='counter';sec.append(counter);items.forEach((item,i)=>{const label=document.createElement('label');label.className='task';const cb=document.createElement('input');cb.type='checkbox';cb.dataset.key=id+'-'+i;cb.checked=!!saved[cb.dataset.key];const span=document.createElement('span');const [name,detail]=item.split('|');span.textContent=name;if(detail){const sm=document.createElement('small');sm.textContent=detail;span.append(sm)}label.append(cb,span);sec.append(label);cb.addEventListener('change',()=>{saved[cb.dataset.key]=cb.checked;try{localStorage.setItem('hunter19-v1',JSON.stringify(saved))}catch{}update()})});root.append(sec)}link('xp','XP calculator');document.querySelector('#final').before(document.querySelector('#xp'));function update(){const all=[...document.querySelectorAll('input[type=checkbox]')];const n=all.filter(x=>x.checked).length;document.querySelector('#overall').value=100*n/all.length;document.querySelector('#status').textContent=`${n} / ${all.length} items checked (${Math.round(100*n/all.length)}%)`;try{localStorage.setItem('hunter19-v1:meta',JSON.stringify({title:'Level 19 Human Hunter Twink',done:n,total:all.length,updated:new Date().toISOString()}))}catch{};document.querySelectorAll('.counter').forEach(c=>{const boxes=[...c.parentElement.querySelectorAll('input')];c.textContent=boxes.filter(x=>x.checked).length+' / '+boxes.length+' checked'})}document.querySelector('#reset').onclick=()=>{if(confirm('Reset all checkmarks?')){saved={};try{localStorage.removeItem('hunter19-v1')}catch{}document.querySelectorAll('input[type=checkbox]').forEach(x=>x.checked=false);update()}};function calc(){const a=Number(document.querySelector('#current').value),b=Number(document.querySelector('#maximum').value),c=Number(document.querySelector('#incoming').value),r=b-a-c;document.querySelector('#result').textContent=b<=0?'Enter the XP needed for all of level 19.':r<=0?'STOP — you will reach level 20.':`${r.toLocaleString('en-US')} XP left after this activity. Remember extra kill and exploration XP.`}document.querySelectorAll('input[type=number]').forEach(x=>x.addEventListener('input',calc));update();calc();</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hunter 19 Twink</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Alegreya+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: sticky sidebar (phases + per-section counts) + main column of phase blocks; single dark theme */
+:root{
+  color-scheme:dark;
+  --bg:#0f130f;--panel:#171d17;--panel2:#1f271f;--line:#324032;
+  --ink:#e7e9df;--muted:#a3ae9f;--accent:#b4d77d;--gold:#e4bd70;--warn:#f0a868;
+  --display:"Marcellus",Georgia,serif;
+  --body:"Alegreya Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+a{color:var(--accent)}
+button,input{font:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.frame{max-width:1280px;margin:auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:30px;padding-block:24px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* Sidebar */
+aside{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 12px}
+.back{display:block;font-size:13px;margin:0 8px 12px;text-decoration:none}
+.logo{font-family:var(--display);color:var(--accent);font-size:21px;line-height:1.15;margin:0 8px}
+.logo small{display:block;font-family:var(--body);font-size:11px;color:var(--muted);letter-spacing:.18em;margin-top:6px}
+.overall{margin:14px 8px 12px}
+.bar{height:7px;background:var(--panel2);border-radius:9px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.overall p{margin:6px 0 0;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+nav .phase{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:800;margin:14px 8px 4px}
+nav a{display:flex;justify-content:space-between;gap:8px;padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:14px}
+nav a:hover{background:var(--panel2);color:var(--accent)}
+nav a .c{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}
+nav a.done .c{color:var(--accent)}
+.reset{margin:14px 8px 0;border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:7px;padding:6px 10px;font-size:13px;cursor:pointer}
+.reset.armed{border-color:var(--warn);color:var(--warn)}
+
+/* Hero */
+main{min-width:0}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:800}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(32px,5vw,50px);line-height:1.08;margin:10px 0 6px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{color:var(--muted);margin:0 0 18px;max-width:66ch}
+.glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 15px;min-width:0}
+.tile small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tile strong{display:block;font-family:var(--display);font-weight:400;font-size:20px;color:var(--accent);margin-top:3px}
+.tile span{font-size:13px;color:var(--muted)}
+.next{margin-top:12px;background:var(--panel2);border:1px solid var(--accent);border-radius:10px;padding:13px 16px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.next b{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.next a{color:var(--ink);text-decoration:none}
+.next a:hover{color:var(--accent)}
+.next .where{font-size:13px;color:var(--muted)}
+.warning{margin-top:12px;border-left:3px solid var(--warn);background:var(--panel);padding:10px 14px;font-size:14px;border-radius:0 8px 8px 0}
+.warning strong{color:var(--warn)}
+
+/* Phases and sections */
+.phasehead{margin:40px 0 12px;display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.phasehead .num{font-family:var(--mono);color:var(--gold);font-size:13px}
+.phasehead h2{font-family:var(--display);font-weight:400;font-size:28px;margin:0}
+.phasehead p{margin:0 0 0 auto;color:var(--muted);font-size:14px;text-align:right}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+section.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;scroll-margin-top:16px;min-width:0}
+.box header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px}
+.box h3{font-family:var(--display);font-weight:400;font-size:20px;margin:0}
+.count{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
+.count.done{color:var(--accent)}
+.box .desc{color:var(--muted);font-size:14px;margin:0 0 8px}
+.lvl{display:inline-block;font-family:var(--mono);font-size:11px;color:var(--bg);background:var(--gold);border-radius:20px;padding:1px 8px;margin-right:6px;vertical-align:2px}
+ol.tasks{list-style:none;margin:0;padding:0;counter-reset:t}
+ol.tasks li{counter-increment:t}
+label.task{display:grid;grid-template-columns:22px 18px minmax(0,1fr);gap:8px;align-items:start;padding:6px 6px;border-radius:6px;cursor:pointer;font-size:15px}
+label.task::before{content:counter(t) ".";font-family:var(--mono);font-size:12px;color:var(--muted);text-align:right;padding-top:2px}
+label.task:hover{background:var(--panel2)}
+label.task input{accent-color:var(--accent);width:16px;height:16px;margin:3px 0 0}
+label.task input:checked + span{opacity:.45;text-decoration:line-through}
+label.task small{display:block;color:var(--muted);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.chip{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:3px 10px;font-size:13px}
+.chip i{font-style:normal;color:var(--muted);font-family:var(--mono);font-size:11px;margin-right:4px}
+
+/* Gear table */
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:800;padding:8px 10px;background:var(--panel2)}
+td{border-top:1px solid var(--line);padding:8px 10px;vertical-align:top}
+td.slot{color:var(--gold);white-space:nowrap;font-weight:700}
+td.src{color:var(--muted);font-size:13.5px}
+td label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+td input{accent-color:var(--accent);width:16px;height:16px;margin:3px 0 0;flex-shrink:0}
+td input:checked + span{opacity:.45;text-decoration:line-through}
+td .none{color:var(--muted)}
+.legend{font-size:13px;color:var(--muted);margin:8px 0 0}
+
+/* Abilities */
+.abil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.abil div{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 11px}
+.abil b{display:block;font-size:14.5px}
+.abil span{font-size:13px;color:var(--muted)}
+
+/* XP calculator */
+.calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.calc label{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.calc input{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:9px 10px;font-family:var(--mono);font-size:14px;width:100%}
+#result{margin:12px 0 6px;padding:10px 14px;border-radius:8px;background:var(--panel2);font-weight:700}
+#result.stop{background:rgba(240,168,104,.15);color:var(--warn);border:1px solid var(--warn)}
+#result.ok{color:var(--accent)}
+code{font-family:var(--mono);font-size:12.5px;background:var(--panel2);padding:4px 8px;border-radius:6px;overflow-wrap:anywhere;display:inline-block}
+
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+
+@media (max-width:1000px){.frame{grid-template-columns:200px minmax(0,1fr);gap:18px}.glance{grid-template-columns:repeat(2,minmax(0,1fr))}.abil{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .frame{display:block}
+  aside{position:static;max-height:none;margin-bottom:16px}
+  nav{display:flex;gap:4px;overflow-x:auto}
+  nav .phase{display:none}
+  nav a{white-space:nowrap}
+  .grid2,.calc{grid-template-columns:1fr}
+  .phasehead{flex-wrap:wrap}.phasehead p{margin:0;text-align:left;width:100%}
+  .abil{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="frame">
+<aside>
+  <a class="back" href="../index.html">← All guides</a>
+  <div class="logo">Hunter 19 Twink<small>ALLIANCE · PVP · MARKSMANSHIP</small></div>
+  <div class="overall"><div class="bar"><span id="overall-fill"></span></div><p id="overall-label">0 / 0 checked</p></div>
+  <nav id="nav"></nav>
+  <button class="reset" id="reset" type="button">Reset progress</button>
+</aside>
+
+<main>
+  <div class="eyebrow">WoW: Forever · Alliance · PvP twink</div>
+  <h1>Level 19 Human Hunter<br><em>Aggressive Marksmanship DPS</em></h1>
+  <p class="lead">Your twink plan from level 1 to 19: prepare, level through the gear quests, collect best-in-slot gear and enchants, and stop at 19. Based on the <a href="https://forevertwinking.com/guides/hunter-19-gear">Forever Twinking gear guide</a>.</p>
+
+  <div class="glance">
+    <div class="tile"><small>Talents</small><strong>4 / 11 / 0</strong><span>BM / MM / Survival</span></div>
+    <div class="tile"><small>PvP pet</small><strong>Lone Wolf</strong><span>No active pet in PvP</span></div>
+    <div class="tile"><small>Top stat</small><strong>Ranged DPS</strong><span>Then Hit, then Agility</span></div>
+    <div class="tile"><small>Hard stop</small><strong>Level 19</strong><span>Never ding 20</span></div>
+  </div>
+
+  <div class="next" id="next"><b>Next up</b><a href="#" id="next-link">Loading…</a><span class="where" id="next-where"></span></div>
+
+  <div class="warning"><strong>Before you start:</strong> this plan assumes XP cannot be locked, so check the server's current rules. Start collecting gear early. The route assumes a booster and access to gold. Quest XP, drops, enchants and server rules are not all verified.</div>
+
+  <div id="content"></div>
+
+  <footer>Unofficial guide based on <a href="https://forevertwinking.com/guides/hunter-19-gear">Forever Twinking</a>. Progress is saved in this browser only. Always check current server data.</footer>
+</main>
+</div>
+
+<script>
+(function(){
+"use strict";
+var KEY = "hunter19-v1";
+
+// Checklist sections. Keys (id + index) match earlier versions, so saved progress carries over.
+var S = {
+  prep:    {title:"Preparation", lvl:"8–10", desc:"Stormwind: professions, bags and weapon training.",
+            items:["Engineering","Mining or a temporary profession","First Aid","Guns weapon skill","Staves weapon skill","Buy bags","Buy BoE gear","Find a booster","Hunter pet quest at level 10 (optional)"]},
+  legacy:  {title:"Legacy Points", desc:"Goal: 10 Legacy Points and 5/5 Early Talents. Verify the profession method on your server.",
+            items:["Engineering 150 — Hunter","Leatherworking 150 — Hunter","Alchemy 225 — alt","Enchanting 225 — alt","Blacksmithing 225 — alt","Tailoring 225 — alt","Unlock 5/5 Early Talents"]},
+  starter: {title:"Northshire and Elwynn", lvl:"1–8", desc:"Only do the starter quests you need to reach the next stage.",
+            items:["Create Human Hunter","A Threat Within","Kobold Camp Cleanup","Eagan Peltskinner","Wolves Across the Border","Investigate Echo Ridge","Skirmish at Echo Ridge","Brotherhood of Thieves","Militia Extinction","Report to Goldshire"]},
+  dm:      {title:"Westfall and Deadmines", lvl:"14+", desc:"Hold your main run until the VanCleef quest is ready. Start with Gryan Stoutmantle in Sentinel Hill.",
+            items:["Talk to Gryan Stoutmantle","Talk to Wiley the Black in Lakeshire","Return to Gryan","Talk to Master Mathias Shaw in Stormwind","Return to Gryan","Kill the Defias Messenger","Escort the Defias Traitor","Accept the final Deadmines quest","Kill Edwin VanCleef and loot his head","Turn in and choose Tunic of Westfall","Loot Blackened Defias Belt","Loot Lookie’s Spyglass from Cookie"]},
+  wc:      {title:"Wailing Caverns and the Barrens", desc:"Travel via Wetlands and the boat to Theramore. Farm early with a booster and skip unnecessary quests.",
+            items:["Serpent’s Shoulders","Glowing Lizardscale Cloak","Gloves of the Fang (can also be bought)","Leggings of the Fang","Footpads of the Fang","Swiftmane — first Signet of the Zhevra","Swiftmane — second Signet of the Zhevra"]},
+  melee:   {title:"Segmented Spider Leg", lvl:"15", desc:"BoP staff, +9 Agility and +5 Spirit according to the earlier guide.",
+            items:["Find Witherfang with a booster","Loot Segmented Spider Leg"]},
+  night:   {title:"The Night Watch", lvl:"18", desc:"Commander Althea Ebonlocke, Darkshire (73.5, 46.8). Make sure you have plenty of XP room. Choose the Bandolier, not the Quiver.",
+            items:["Kill 8 Skeletal Warriors and 6 Skeletal Mages","Kill 15 Skeletal Fiends and 15 Skeletal Horrors","Kill 20 Plague Spreaders","Return to Althea","Choose Bandolier of the Night Watch"]},
+  ah:      {title:"Auction House shopping list", desc:"Buy ammo where you can to save XP. Alternative ammo quest: … and that note you found → Stepping Stones → Scramble.",
+            items:["Lil Timmy’s Peashooter","Exploding Shot","Forest Leather Bracers","Green Tinted Goggles","Gloves of the Fang","Sniper Scope","2 × Lesser Arcane Amalgamation","Enchanting materials","Engineering materials","First Aid materials"]},
+  pvp:     {title:"PvP gear", desc:"Check your XP before turning in PvP quests.",
+            items:["Play Warsong Gulch","Silverwing Sentinels reputation","Buy Sentinel’s Medallion","Reach PvP Rank 2","Buy Greater Insignia of the Alliance"]},
+  cons:    {title:"Consumables and Engineering", desc:"Check level and skill requirements.",
+            items:["Heavy Runecloth Bandage if possible","Healing Potions","Mana Potions","Swiftness Potions","Elixir of Minor Agility","Target Dummy","Engineering Bombs","Extra Exploding Shot"]},
+  final:   {title:"Final check", desc:"Buy BoE first, finish the dungeons and quests you need, and save The Night Watch for level 18.",
+            items:["Both gear quest chains done","All Deadmines gear","All Wailing Caverns gear","Both Swiftmane rings","Segmented Spider Leg","Lil Timmy’s Peashooter","All enchants","5/5 Early Talents","15 talent points spent","Engineering done","First Aid done","Weapon skills trained","PvP trinket","WSG necklace","Consumables and ammo","Level 19 — not 20"]}
+};
+
+// Best-in-slot gear: [slot, item, source, enchant index (ench-N) or -1, enchant]
+var GEAR = [
+  ["Head","Green Tinted Goggles","Engineering / AH",0,"Lesser Arcane Amalgamation"],
+  ["Neck","Sentinel’s Medallion","WSG vendor",1,"Agility"],
+  ["Shoulders","Serpent’s Shoulders","Wailing Caverns",-1,""],
+  ["Back","Glowing Lizardscale Cloak","Wailing Caverns",2,"Agility"],
+  ["Chest","Tunic of Westfall","The Defias Brotherhood",3,"Greater Stats"],
+  ["Wrists","Forest Leather Bracers","AH",4,"Agility"],
+  ["Hands","Gloves of the Fang","WC / AH",5,"Superior Agility"],
+  ["Waist","Blackened Defias Belt","Deadmines",-1,""],
+  ["Legs","Leggings of the Fang","Wailing Caverns",6,"Lesser Arcane Amalgamation"],
+  ["Feet","Footpads of the Fang","Wailing Caverns",7,"Greater Agility"],
+  ["Ring 1","Signet of the Zhevra","Swiftmane",-1,""],
+  ["Ring 2","Signet of the Zhevra","Swiftmane",-1,""],
+  ["Trinket 1","Lookie’s Spyglass","Cookie, Deadmines",-1,""],
+  ["Trinket 2","Greater Insignia of the Alliance","PvP vendor",-1,""],
+  ["Melee","Segmented Spider Leg","Witherfang",8,"Agility"],
+  ["Ranged","Lil Timmy’s Peashooter","AH",9,"Sniper Scope"],
+  ["Ammo","Exploding Shot","AH",-1,""],
+  ["Ammo pouch","Bandolier of the Night Watch","Quest",-1,""]
+];
+
+var ABILITIES = [
+  ["Aspect of the Hawk","Damage aspect"],["Hunter’s Mark","Mark your focus target"],["Auto Shot","Steady damage; don't interrupt it"],
+  ["Arcane Shot","Direct damage"],["Serpent Sting","Damage over time"],["Multi-Shot","Multiple targets"],
+  ["Concussive Shot","Create distance"],["Wing Clip","Escape melee"],["Track Humanoids","Find opponents"]
+];
+
+// Page layout: phases in play order.
+var PHASES = [
+  {n:"01", title:"Plan and prepare", note:"Before and alongside leveling", blocks:[["build"],["prep","legacy"]]},
+  {n:"02", title:"Leveling route", note:"Quests in order, 1 to 18", blocks:[["starter","dm"],["wc","melee"],["night"]]},
+  {n:"03", title:"Gear and enchants", note:"Best in slot for level 19", blocks:[["gear"],["ah","pvp"]]},
+  {n:"04", title:"Play and stop at 19", note:"Rotation, supplies, XP guard", blocks:[["play","cons"],["xp"],["final"]]}
+];
+
+var NAV_TITLES = {build:"Build and stats",gear:"BiS gear and enchants",play:"Playstyle",xp:"XP calculator"};
+
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function task(key, text, sub){
+  return '<li><label class="task"><input type="checkbox" data-key="'+key+'" id="'+key+'"><span>'+esc(text)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span></label></li>';
+}
+function checklist(id){
+  var s=S[id];
+  return '<section class="box" id="'+id+'" data-group="'+id+'"><header><h3>'+(s.lvl?'<span class="lvl">'+s.lvl+'</span>':'')+esc(s.title)+'</h3><span class="count" data-count="'+id+'"></span></header>'+
+    '<p class="desc">'+esc(s.desc)+'</p><ol class="tasks">'+s.items.map(function(t,i){return task(id+'-'+i,t);}).join('')+'</ol></section>';
+}
+function special(id){
+  if(id==="build") return '<section class="box" id="build"><header><h3>Build and stats</h3></header>'+
+    '<p class="desc">4 / 11 / 0 (Beast Mastery / Marksmanship / Survival). Lone Wolf: play without an active pet in PvP; use a pet while leveling if you like.</p>'+
+    '<div class="chips">'+["Ranged weapon DPS","Hit","Agility","Intellect","Attack Power","Stamina","Crit"].map(function(t,i){return '<span class="chip"><i>'+(i+1)+'</i>'+t+'</span>';}).join('')+'</div>'+
+    '<p class="legend">Stat priority, highest first.</p></section>';
+  if(id==="gear") return '<section class="box" id="gear" data-group="gear ench"><header><h3>BiS gear and enchants</h3><span class="count" data-count="gear ench"></span></header>'+
+    '<p class="desc">Buy BoE gear instead of farming XP on your twink. Tick the item when you have it, and the enchant when it is applied.</p>'+
+    '<div class="tablewrap"><table><thead><tr><th>Slot</th><th>Item</th><th>Source</th><th>Enchant</th></tr></thead><tbody>'+
+    GEAR.map(function(g,i){
+      var item='<label><input type="checkbox" data-key="gear-'+i+'" id="gear-'+i+'"><span>'+esc(g[1])+'</span></label>';
+      var en=g[3]<0?'<span class="none">—</span>':'<label><input type="checkbox" data-key="ench-'+g[3]+'" id="ench-'+g[3]+'"><span>'+esc(g[4])+'</span></label>';
+      return '<tr><td class="slot">'+g[0]+'</td><td>'+item+'</td><td class="src">'+esc(g[2])+'</td><td>'+en+'</td></tr>';
+    }).join('')+'</tbody></table></div><p class="legend">Check item level and profession requirements before buying an enchant.</p></section>';
+  if(id==="play") return '<section class="box" id="play"><header><h3>Aggressive DPS playstyle</h3></header>'+
+    '<p class="desc">Prioritize healers and vulnerable targets. Keep your distance and avoid interrupting Auto Shot.</p>'+
+    '<div class="abil">'+ABILITIES.map(function(a){return '<div><b>'+esc(a[0])+'</b><span>'+esc(a[1])+'</span></div>';}).join('')+'</div></section>';
+  if(id==="xp") return '<section class="box" id="xp"><header><h3>XP calculator</h3></header>'+
+    '<p class="desc">Check before every quest turn-in or dungeon run that it won\'t take you to 20.</p>'+
+    '<div class="calc"><label for="current">Current XP<input id="current" type="number" min="0" value="0"></label>'+
+    '<label for="maximum">XP needed for all of level 19<input id="maximum" type="number" min="1" placeholder="Enter XP"></label>'+
+    '<label for="incoming">XP from next activity<input id="incoming" type="number" min="0" value="2450"></label></div>'+
+    '<p id="result" aria-live="polite"></p><p class="legend">Read your XP in game with this macro:</p><code>/run print(UnitXP("player"),UnitXPMax("player"))</code></section>';
+}
+
+// Render
+var html='';
+PHASES.forEach(function(p){
+  html+='<div class="phasehead" id="phase-'+p.n+'"><span class="num">'+p.n+'</span><h2>'+esc(p.title)+'</h2><p>'+esc(p.note)+'</p></div>';
+  p.blocks.forEach(function(row){
+    var parts=row.map(function(id){return S[id]?checklist(id):special(id);});
+    html+= row.length>1 && row.every(function(id){return id!=="gear"&&id!=="xp";}) ? '<div class="grid2">'+parts.join('')+'</div>' : parts.join('');
+    html+='<div style="height:14px"></div>';
+  });
+});
+document.getElementById("content").innerHTML=html;
+
+// Navigation
+var nav='';
+PHASES.forEach(function(p){
+  nav+='<div class="phase">'+p.n+' · '+esc(p.title)+'</div>';
+  p.blocks.forEach(function(row){row.forEach(function(id){
+    var title=S[id]?S[id].title:NAV_TITLES[id];
+    var group=id==="gear"?"gear ench":(S[id]?id:"");
+    nav+='<a href="#'+id+'"'+(group?' data-nav="'+group+'"':'')+'><span>'+esc(title)+'</span><span class="c"></span></a>';
+  });});
+});
+document.getElementById("nav").innerHTML=nav;
+
+// Saving
+var saved={};
+try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){}
+var boxes=[].slice.call(document.querySelectorAll("input[data-key]"));
+boxes.forEach(function(b){
+  b.checked=!!saved[b.dataset.key];
+  b.addEventListener("change",function(){saved[b.dataset.key]=b.checked;persist();update();});
+});
+function persist(){
+  try{
+    localStorage.setItem(KEY,JSON.stringify(saved));
+    var n=boxes.filter(function(b){return b.checked;}).length;
+    localStorage.setItem(KEY+":meta",JSON.stringify({title:"Level 19 Human Hunter Twink",done:n,total:boxes.length,updated:new Date().toISOString()}));
+  }catch(e){}
+}
+function inGroup(group){
+  var ids=group.split(" ");
+  return boxes.filter(function(b){return ids.indexOf(b.dataset.key.split("-")[0])>=0;});
+}
+// Order for "Next up": route first, then gear, then the rest.
+var ORDER=["prep","legacy","starter","dm","wc","melee","night","gear","ench","ah","pvp","cons","final"];
+function update(){
+  var n=boxes.filter(function(b){return b.checked;}).length;
+  document.getElementById("overall-fill").style.width=(boxes.length?100*n/boxes.length:0)+"%";
+  document.getElementById("overall-label").textContent=n+" / "+boxes.length+" checked ("+Math.round(100*n/boxes.length)+"%)";
+  [].forEach.call(document.querySelectorAll("[data-count]"),function(el){
+    var g=inGroup(el.dataset.count), d=g.filter(function(b){return b.checked;}).length;
+    el.textContent=d+" / "+g.length; el.classList.toggle("done",d===g.length);
+  });
+  [].forEach.call(document.querySelectorAll("[data-nav]"),function(a){
+    var g=inGroup(a.dataset.nav), d=g.filter(function(b){return b.checked;}).length;
+    a.querySelector(".c").textContent=d+"/"+g.length; a.classList.toggle("done",d===g.length);
+  });
+  var next=null;
+  ORDER.some(function(id){next=boxes.filter(function(b){return b.dataset.key.split("-")[0]===id&&!b.checked;})[0];return !!next;});
+  var link=document.getElementById("next-link"), where=document.getElementById("next-where");
+  if(next){
+    var label=next.parentElement.querySelector("span").textContent;
+    var sec=next.closest("section");
+    link.textContent=label; link.href="#"+next.id;
+    where.textContent="in "+sec.querySelector("h3").textContent.replace(/^[\d–+]+/,"");
+  } else {link.textContent="Everything is checked. Enjoy level 19!"; link.href="#final"; where.textContent="";}
+}
+update(); persist();
+
+// Reset (two clicks)
+var rb=document.getElementById("reset"), armed=null;
+rb.addEventListener("click",function(){
+  if(!armed){rb.textContent="Click again to reset";rb.classList.add("armed");armed=setTimeout(function(){armed=null;rb.textContent="Reset progress";rb.classList.remove("armed");},4000);return;}
+  clearTimeout(armed);armed=null;saved={};boxes.forEach(function(b){b.checked=false;});persist();update();
+  rb.textContent="Progress reset";rb.classList.remove("armed");setTimeout(function(){rb.textContent="Reset progress";},2000);
+});
+
+// XP calculator
+function calc(){
+  var a=Number(document.getElementById("current").value),b=Number(document.getElementById("maximum").value),c=Number(document.getElementById("incoming").value),r=b-a-c;
+  var el=document.getElementById("result");
+  el.className="";
+  if(!(b>0)){el.textContent="Enter the XP needed for all of level 19.";}
+  else if(r<=0){el.textContent="STOP — you will reach level 20.";el.className="stop";}
+  else{el.textContent=r.toLocaleString("en-US")+" XP left after this activity. Remember extra kill and exploration XP.";el.className="ok";}
+}
+[].forEach.call(document.querySelectorAll(".calc input"),function(x){x.addEventListener("input",calc);});
+calc();
+})();
+</script>
+</body>
+</html>
