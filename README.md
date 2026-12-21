@@ -8,6 +8,7 @@
 - `guides/druid.html` – Night Elf Druid (Cat, Bear and Balance)
 - `guides/mage.html` – Gnome Frost Mage
 - `guides/hunter.html` – Night Elf Beast Mastery Hunter
+- `guides/hunter-19-twink.html` – Level 19 Human Hunter PvP twink
 - `assets/progress.js` – shared saving, reset, export and import
 
 ## Host it on GitHub Pages
